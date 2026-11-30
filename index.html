@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu bài tập Online</title>
+<meta name="description" content="Giao phiếu bài tập online cho học sinh chỉ với 1 đường link. Tự động chấm điểm, kết quả từng em về file báo cáo Google Sheet của thầy cô. Lớp 1–12.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://phieubaitaponline.github.io/">
+<meta property="og:title" content="Phiếu bài tập Online – giao bài cho học sinh chỉ với 1 đường link">
+<meta property="og:description" content="Học sinh làm trên điện thoại, tự động chấm điểm, kết quả về file Google Sheet của thầy cô. Không giới hạn học sinh, mua một lần dùng nhiều năm.">
+<meta property="og:image" content="https://phieubaitaponline.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FFC94D'/%3E%3Cpath d='M7 12l3 3 7-7' fill='none' stroke='%232a1f00' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday sales page for teachers: warm, clear, short
+   IDEA the product itself: a lavender worksheet card + the Google Sheet report it fills
+   PICTURE real phone screenshots of the sheets with a live report card beside them
+   COLOUR flat violet #4B3BA8 field, lavender paper, sunny yellow accent, sheet greens/reds for results
+   TYPE Be Vietnam Pro 800 display + Be Vietnam Pro text
+   LAYOUT hero title + phones; then samples, report, steps, pricing builder, FAQ; stacks below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14112a);--ink:light-dark(#1d1838,#ecebf7);--soft:light-dark(#5a5478,#b7b2d6);--paper:light-dark(#f3f0ff,#1f1a3d);--line:light-dark(#ddd6fb,#352e63);--vio:#4B3BA8;--vio2:light-dark(#5B4BB7,#9c8cff);--yel:#FFC94D;--ok:#1E6B34;--okb:#D4EDDA;--h2:#8A6100;--h2b:#FFF3C4;--no:#A61B29;--nob:#F8D7DA}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--vio2)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.lead{color:var(--soft);font-size:17px;max-width:62ch;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;border:0;font:700 16px "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.b-yel{background:var(--yel);color:#2a1f00;box-shadow:0 4px 0 #d9a21c}
+.b-yel:active{transform:translateY(2px);box-shadow:0 2px 0 #d9a21c}
+.b-line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.b-vio{background:var(--vio);color:#fff;box-shadow:0 4px 0 #2f2370}
+.b-ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--vio);color:#fff;padding:10px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:#fff;text-decoration:none;margin-right:auto}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--yel);display:grid;place-items:center}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#e9e5ff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:10px}
+.top nav a:hover{background:rgba(255,255,255,.12)}
+.top .btn{min-height:40px;padding:0 16px;font-size:15px}
+/* hero */
+.hero{background:var(--vio);color:#fff;padding-top:clamp(28px,4vw,56px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:800}
+.hero .lead{color:#dcd6ff;font-size:18px}
+.hero-txt{padding-bottom:clamp(36px,5vw,72px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px;border-top:1px solid rgba(255,255,255,.25);padding-top:20px}
+.facts b{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;color:var(--yel);white-space:nowrap}
+.facts span{font-size:14px;color:#dcd6ff}
+.stage{position:relative;height:clamp(460px,44vw,600px)}
+.phone{position:absolute;bottom:-60px;width:clamp(200px,19vw,250px);border:8px solid #17122e;border-radius:34px;overflow:hidden;background:#17122e;box-shadow:0 18px 40px rgba(10,5,40,.45)}
+.phone img{border-radius:26px}
+.ph1{left:6%;transform:rotate(-4deg);z-index:2}
+.ph2{left:46%;bottom:-120px;transform:rotate(3deg);z-index:1}
+.mini{position:absolute;right:0;top:12%;z-index:3;width:min(270px,58%);background:#fff;color:#1d1838;border-radius:14px;padding:12px;box-shadow:0 14px 34px rgba(10,5,40,.4);font-size:13px}
+.mini .t{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+.mini .t i{font-style:normal;color:#1E6B34;background:#D4EDDA;border-radius:6px;padding:1px 7px;font-size:12px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 34px repeat(6,18px);gap:3px;align-items:center;padding:3px 0;border-top:1px solid #eee}
+.mrow b{font-variant-numeric:tabular-nums;text-align:right}
+.c{display:inline-grid;place-items:center;height:18px;border-radius:4px;font-size:10px;font-weight:700}
+.cd{background:var(--okb);color:var(--ok)}.ch{background:var(--h2b);color:var(--h2)}.cs{background:var(--nob);color:var(--no)}.cn{color:#9AA0A6}
+.mrow.new{animation:glow 2.4s ease-out 1s both}
+@keyframes glow{0%{background:#fff3c4}100%{background:transparent}}
+.linkchip{position:absolute;left:0;top:0;z-index:3;background:var(--yel);color:#2a1f00;font-weight:700;font-size:13px;border-radius:12px;padding:8px 12px;box-shadow:0 10px 24px rgba(10,5,40,.35);max-width:70%}
+.linkchip small{display:block;font-weight:500;font-size:12px;overflow-wrap:anywhere}
+/* samples */
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}
+.card{flex:0 0 clamp(230px,24vw,270px);scroll-snap-align:start}
+.card .shot{border:7px solid #17122e;border-radius:30px;overflow:hidden;background:#17122e;aspect-ratio:520/1066}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:23px}
+.card h3{margin-top:14px;font-size:17px}
+.card p{color:var(--soft);font-size:15px;margin-top:4px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer}
+.try{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.try-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--vio);color:#fff;border-color:var(--vio)}
+.chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2FB37A;margin-left:6px;vertical-align:middle}
+.demos{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.demo{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.demo:hover{border-color:var(--vio2)}
+.demo .m{flex:none;font-weight:700;font-size:13px;background:var(--paper);color:var(--vio2);border-radius:8px;padding:4px 8px;max-width:9em;text-align:center}
+.demo .x{flex:1}
+.demo .x b{display:block;font-size:15px;line-height:1.35}
+.demo .x span{font-size:13px;color:var(--soft)}
+.demo .go{flex:none;font-weight:700;color:var(--vio2);font-size:14px;white-space:nowrap}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+/* report */
+.rep{background:var(--paper)}
+.rep .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:start}
+.sheet{background:#fff;color:#202124;border-radius:12px;border:1px solid #dadce0;overflow:hidden;box-shadow:0 10px 30px rgba(40,20,120,.12)}
+.sbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #e3e3e3;font-size:14px;font-weight:600}
+.sbar .ic{width:22px;height:28px;border-radius:3px;background:#0F9D58;position:relative;flex:none}
+.sbar .ic:after{content:"";position:absolute;inset:8px 5px;border:2px solid #fff;border-radius:1px}
+.scroll{overflow-x:auto}
+table.g{border-collapse:collapse;font-size:12.5px;white-space:nowrap}
+.g th{background:#E8E2FF;font-weight:700;padding:6px 7px;border:1px solid #d6d6d6;text-align:left}
+.g td{padding:5px 7px;border:1px solid #e3e3e3}
+.g td.n{text-align:right;font-variant-numeric:tabular-nums}
+.g td.q{padding:0;width:32px;text-align:center;font-weight:700}
+.g th.q{text-align:center;width:32px;padding:6px 2px}
+.g th.hot{background:#F8D7DA;color:#A61B29}
+.tabs{display:flex;gap:2px;background:#f1f3f4;padding:6px 8px 0;overflow-x:auto;font-size:13px}
+.tabs span{padding:6px 12px;border-radius:6px 6px 0 0;white-space:nowrap;color:#444}
+.tabs span.on{background:#fff;color:#188038;font-weight:700;box-shadow:inset 0 -2px #188038}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:14px;margin-top:14px;color:var(--soft)}
+.legend .c{width:26px;margin-right:6px}
+.reads{display:grid;gap:16px}
+.read{border-left:0;padding:16px 18px;background:var(--bg);border-radius:16px;border:1px solid var(--line)}
+.read b.big{display:block;font-size:30px;font-weight:800;color:var(--vio2);line-height:1.1}
+.read p{color:var(--soft);font-size:15px;margin-top:4px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px;counter-reset:s}
+.step{background:var(--paper);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.step .vis{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:132px;font-size:13px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.step h3{font-size:17px}
+.step h3:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--yel);color:#2a1f00;font-size:15px;margin-right:8px}
+.step p{color:var(--soft);font-size:15px}
+.url{background:var(--paper);border-radius:8px;padding:6px 8px;overflow-wrap:anywhere;color:var(--vio2);font-weight:600}
+.bub{align-self:flex-start;background:#e7f0ff;color:#123;border-radius:12px 12px 12px 3px;padding:8px 10px;max-width:95%}
+.bub u{color:#0b57d0;overflow-wrap:anywhere}
+.fld{border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--soft)}
+.fake{background:var(--vio);color:#fff;border-radius:8px;padding:7px;text-align:center;font-weight:700}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.feat span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+/* buy */
+.buy{background:var(--vio);color:#fff}
+.buy .lead{color:#dcd6ff}
+.buy .wrap>.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start;margin-top:28px}
+.panel{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(18px,2.6vw,28px)}
+.q{margin-bottom:22px}
+.q>label,.q>.lbl{display:block;font-weight:700;margin-bottom:10px}
+.q>.lbl small{font-weight:500;color:var(--soft)}
+select,input,textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:48px}
+textarea{min-height:84px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:46px;border:0;border-radius:11px;background:transparent;color:var(--ink);font:700 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 2px 8px rgba(40,20,120,.15);color:var(--vio2)}
+.rec{background:#FFF7DD;color:#4a3800;border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:14px}
+.rec b{color:#2a1f00}
+.pk{display:grid;gap:10px}
+.pkg{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;background:var(--bg)}
+.pkg input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#4B3BA8}
+.pkg .x{flex:1}
+.pkg .x b{font-size:16px}
+.pkg .x p{font-size:14px;color:var(--soft);margin-top:2px}
+.pkg .pr{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pkg:has(input:checked){border-color:var(--vio2);background:var(--paper)}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--yel);color:#2a1f00;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.full{border-style:dashed}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer}
+.stepper input{width:90px;text-align:center;font-weight:800;font-size:20px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.sum b{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cart{position:static}
+.cart h3{margin-bottom:12px}
+.line{display:flex;gap:10px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.line .rm{border:0;background:none;color:var(--no);font:600 13px "Be Vietnam Pro",sans-serif;cursor:pointer;padding:4px 0;min-height:32px}
+.line b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.line>b{flex:none}
+.empty{color:var(--soft);font-size:15px;padding:8px 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+.err{color:var(--no);font-size:14px;margin-top:8px;min-height:1em}
+.done{margin-top:14px;background:var(--paper);border-radius:14px;padding:14px}
+.done pre{white-space:pre-wrap;font:14px/1.5 "Be Vietnam Pro",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:260px;overflow:auto;margin:10px 0}
+.hide{display:none!important}
+[hidden]{display:none!important}
+/* faq + foot */
+.order-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;min-height:52px;padding:0 24px;font-size:17px;box-shadow:0 4px 0 #d9a21c,0 10px 24px rgba(20,10,60,.3);transition:opacity .2s,transform .2s}
+.order-fab.off{opacity:0;transform:translateY(12px);pointer-events:none}
+.tlbl{font-weight:700;margin:4px 0 10px}
+.tcard{display:flex;gap:14px;align-items:center;background:#fff;color:#2d2650;border-radius:18px;padding:14px 16px;box-shadow:0 6px 20px rgba(60,40,160,.14);border:1px solid #ece8ff}
+.tav{flex:none;width:78px;height:78px;border-radius:50%;border:4px solid #EF7FB0;background:#E4DEFA;display:grid;place-items:center;overflow:hidden;color:#7B5CF5;font-weight:800;font-size:26px}
+.tav img{width:100%;height:100%;object-fit:cover}
+.tinfo{display:flex;flex-direction:column;gap:1px;font-size:13px;font-weight:600;line-height:1.4;text-transform:uppercase;overflow-wrap:anywhere}
+.tinfo b{color:#7B5CF5;font-size:15px;font-weight:800}
+.tinfo i{font-style:normal}
+.tinfo #tMail{text-transform:none}
+.tinfo .ph{color:#a9a3c9}
+.tinfo b.ph{color:#b9aef5}
+.tsub{text-align:center;font-weight:800;font-size:18px;margin:10px 0 4px;color:var(--ink)}
+.upl .rm{border:0;background:none;color:var(--no);font:600 14px "Be Vietnam Pro",sans-serif;cursor:pointer;min-height:44px;padding:0 4px}
+.upl{position:relative;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--soft)}
+.upl input[type=file]{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;min-height:0;padding:0}
+.upl .btn{min-height:44px;padding:0 16px;font-size:15px}
+.perks{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.perks li{display:flex;align-items:center;gap:8px;background:var(--yel);color:#2a1f00;font-weight:700;font-size:16px;border-radius:999px;padding:9px 16px 9px 10px}
+.perks svg{width:22px;height:22px;flex:none;background:#2a1f00;border-radius:50%;padding:4px;fill:none;stroke:var(--yel);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;margin-top:24px}
+.faq h3{font-size:17px}
+.faq p{color:var(--soft);margin-top:6px;font-size:15px}
+.foot{background:#17122e;color:#cfc9ee;font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center}
+.foot b{color:#fff}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.rep .wrap,.buy .wrap>.grid{grid-template-columns:minmax(0,1fr)}.cart{position:static}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-txt{padding-bottom:0}.stage{height:420px}.top nav{display:none}}
+@media(max-width:600px){.topbuy{display:none}.steps,.faq,.two{grid-template-columns:minmax(0,1fr)}.facts b{font-size:20px}.stage{height:430px}.phone{width:170px;bottom:-40px}.ph1{left:0}.ph2{left:auto;right:0;bottom:-90px}.mini{display:none}.linkchip{max-width:none;right:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mrow.new{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#dau"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a1f00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9l2 2 4-4M9 16h6"/></svg></span>Phiếu bài tập Online</a>
+  <nav aria-label="Mục"><a href="#mau">Phiếu mẫu</a><a href="#baocao">Báo cáo</a><a href="#cachdung">Cách dùng</a><a href="#mua">Bảng giá</a></nav>
+  <a class="btn b-yel topbuy" href="#mua">Đặt hàng ngay</a>
+ </div>
+</header>
+<a class="btn b-yel order-fab" id="fab" href="#mua">Đặt hàng ngay</a>
+
+<section class="band hero" id="dau">
+ <div class="wrap">
+  <div class="hero-txt">
+   <h1>Giao phiếu bài tập online cho học sinh chỉ với 1 đường link</h1>
+   <p class="lead">Học sinh làm trên điện thoại hoặc máy tính, được tự động chấm điểm và gợi ý khi sai. Kết quả từng em, từng câu tự về file báo cáo Google Sheet của thầy cô.</p>
+   <div class="cta"><a class="btn b-yel" href="#mau">Làm thử 1 phiếu</a><a class="btn b-line" href="#mua">Chọn môn, lớp và gói</a></div>
+   <div class="facts">
+    <div><b id="fDemo">54</b><span>phiếu mẫu làm thử được ngay</span></div>
+    <div><b>Lớp 1–12</b><span>mỗi bài SGK một phiếu</span></div>
+    <div><b>30.000đ</b><span>một phiếu khi mua lẻ</span></div>
+   </div>
+  </div>
+  <div class="stage" aria-label="Phiếu trên điện thoại học sinh và file báo cáo của giáo viên">
+   <div class="linkchip">Link phiếu mang tên thầy cô<small>phieubaitaponline.github.io/tencogiao/toan3-bai14/</small></div>
+   <div class="phone ph1"><img src="img/toan3.jpg" alt="Phiếu Toán 3 Bài 14 trên điện thoại: chọn hình, báo Chính xác và lời giải" width="520" height="1066"></div>
+   <div class="phone ph2"><img src="img/ta5.jpg" alt="Phiếu Tiếng Anh 5: nghe và chọn tranh" width="520" height="1066"></div>
+   <div class="mini" aria-hidden="true">
+    <div class="t">Toan3_Bai14 <i>vừa nộp</i></div>
+    <div class="mrow"><span>Phạm Gia Hân</span><b>9,7</b><span class="c cd">Đ</span><span class="c cd">Đ</span><span class="c cd">Đ</span><span class="c ch">Đ2</span><span class="c cd">Đ</span><span class="c cd">Đ</span></div>
+    <div class="mrow"><span>Lê Minh Quân</span><b>8,3</b><span class="c cd">Đ</span><span class="c ch">Đ2</span><span class="c cd">Đ</span><span class="c cs">S</span><span class="c cd">Đ</span><span class="c cd">Đ</span></div>
+    <div class="mrow new"><span>Nguyễn Minh An</span><b>10</b><span class="c cd">Đ</span><span class="c cd">Đ</span><span class="c cd">Đ</span><span class="c cd">Đ</span><span class="c cd">Đ</span><span class="c cd">Đ</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="mau">
+ <div class="wrap">
+  <div class="head">
+   <div><h2>Phiếu học sinh nhìn thấy</h2><p class="lead">Mỗi phiếu 10–22 câu, chia Nhận biết, Thông hiểu, Vận dụng. Câu tương tác nhiều dạng, có hình minh hoạ; sai lần đầu được xem gợi ý rồi làm lại.</p></div>
+   <div class="arrows"><button type="button" id="prev" aria-label="Phiếu trước">‹</button><button type="button" id="next" aria-label="Phiếu sau">›</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Ảnh phiếu mẫu">
+   <figure class="card" style="margin:0"><div class="shot"><img src="img/toan3.jpg" alt="Toán 3: chọn hình đúng" loading="lazy"></div><h3>Toán 3 · Chọn hình đúng</h3><p>Làm đúng thì báo ngay và hiện lời giải ngắn.</p></figure>
+   <figure class="card" style="margin:0"><div class="shot"><img src="img/tv4.jpg" alt="Tiếng Việt 4: đọc hiểu" loading="lazy"></div><h3>Tiếng Việt 4 · Đọc hiểu</h3><p>Bài đọc, luyện từ và câu, viết – đổi thành câu chấm tự động.</p></figure>
+   <figure class="card" style="margin:0"><div class="shot"><img src="img/ta5.jpg" alt="Tiếng Anh 5: nghe chọn tranh" loading="lazy"></div><h3>Tiếng Anh 5 · Nghe chọn tranh</h3><p>Có giọng đọc, nghe lại không giới hạn.</p></figure>
+   <figure class="card" style="margin:0"><div class="shot"><img src="img/kh5.jpg" alt="Khoa học 5: bấm vào vùng trên hình" loading="lazy"></div><h3>Khoa học 5 · Bấm vào hình</h3><p>Bấm đúng bộ phận trên mạch điện, kéo thả, nối cột.</p></figure>
+   <figure class="card" style="margin:0"><div class="shot"><img src="img/t12.jpg" alt="Toán 12: đề theo cấu trúc thi THPT" loading="lazy"></div><h3>Toán 12 · Cấu trúc đề thi THPT</h3><p>Trắc nghiệm, Đúng/Sai, trả lời ngắn; nộp mới chấm.</p></figure>
+  </div>
+
+  <div class="try">
+   <div class="try-top">
+    <h3>Làm thử như một học sinh – chọn lớp</h3>
+    <div class="chips" id="gradeChips" role="group" aria-label="Chọn lớp để xem phiếu mẫu"></div>
+   </div>
+   <div class="demos" id="demos"></div>
+   <p class="note">Kết quả làm thử về <a href="https://docs.google.com/spreadsheets/d/1mHbf0nS8DeCVGgmeQuAPWKH2qGlW22cf90AKW-iK49M/edit?usp=sharing" target="_blank" rel="noopener">file báo cáo mẫu</a> – mở ra xem bài mình vừa làm hiện thế nào.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band rep" id="baocao">
+ <div class="wrap">
+  <div>
+   <h2>Thầy cô mở file là biết em nào sai câu nào</h2>
+   <p class="lead" style="margin-bottom:22px">Mỗi bộ phiếu có một file Google Sheet riêng. Học sinh nộp bài là dòng kết quả tự hiện ra, mỗi phiếu một trang, kèm trang Tổng hợp và Thống kê.</p>
+   <div class="sheet">
+    <div class="sbar"><span class="ic" aria-hidden="true"></span>Toán 3 – Lớp 3A – 2026</div>
+    <div class="scroll"><table class="g" id="gTable"></table></div>
+    <div class="tabs" aria-hidden="true"><span>Link bài tập</span><span>Tổng hợp</span><span>Thống kê</span><span>Các lần làm</span><span class="on">Toan3_Bai14</span><span>Toan3_Bai15</span></div>
+   </div>
+   <div class="legend"><span><span class="c cd">Đ</span>đúng ngay lần 1</span><span><span class="c ch">Đ2</span>đúng lần 2, sau gợi ý</span><span><span class="c cs">S</span>sai</span><span><span class="c cn">–</span>chưa làm tới</span></div>
+   <p class="note">Dữ liệu minh hoạ, tên học sinh giả định.</p>
+  </div>
+  <div class="reads" id="reads"></div>
+ </div>
+</section>
+
+<section class="band" id="cachdung">
+ <div class="wrap">
+  <h2>Dùng trong 4 bước</h2>
+  <p class="lead">Không cần tài khoản, không cài ứng dụng. Học sinh chỉ cần mở link.</p>
+  <div class="steps">
+   <div class="step"><div class="vis"><b>Thầy cô nhận</b><span class="url">File báo cáo Google Sheet</span><span class="url">…/tencogiao/toan3-bai14/</span><span class="url">…/tencogiao/toan3-bai15/</span></div><h3>Nhận link và file</h3><p>Mỗi bài một link mang tên thầy cô. Danh sách link nằm sẵn trong file báo cáo.</p></div>
+   <div class="step"><div class="vis"><b>Nhóm lớp 3A</b><span class="bub">Các con làm phiếu Bài 14 nhé:<br><u>…/tencogiao/toan3-bai14/</u></span></div><h3>Gửi link cho lớp</h3><p>Sao chép link dán vào nhóm Zalo, Messenger hoặc chiếu lên bảng.</p></div>
+   <div class="step"><div class="vis"><span class="fld">Họ và tên: Nguyễn Minh An</span><span class="fld">Lớp: 3A</span><span class="fake">Bắt đầu làm bài</span></div><h3>Học sinh làm bài</h3><p>Ghi họ tên, lớp rồi làm. Thoát giữa chừng, mở lại làm tiếp.</p></div>
+   <div class="step"><div class="vis"><b>Toan3_Bai14</b><div class="mrow" style="border:0"><span>Nguyễn Minh An</span><b>10</b><span class="c cd">Đ</span><span class="c cd">Đ</span><span class="c cd">Đ</span><span class="c cd">Đ</span><span class="c cd">Đ</span><span class="c cd">Đ</span></div><div class="mrow"><span>Lê Minh Quân</span><b>8,3</b><span class="c cd">Đ</span><span class="c ch">Đ2</span><span class="c cd">Đ</span><span class="c cs">S</span><span class="c cd">Đ</span><span class="c cd">Đ</span></div></div><h3>Xem kết quả</h3><p>Điểm, thời gian làm, từng câu đúng sai; bài làm dở cũng hiện.</p></div>
+  </div>
+  <div class="feat" aria-label="Có sẵn trong mỗi phiếu"><span>Thẻ giáo viên: tên, trường, ảnh thầy cô</span><span>Lớp 1–2 có giọng đọc đề</span><span>Tự động chấm điểm</span><span>Gợi ý khi sai</span><span>Học sinh xem lại bài đã nộp</span><span>Chạy trên điện thoại, máy tính bảng, máy tính</span></div>
+ </div>
+</section>
+
+<section class="band buy" id="mua">
+ <div class="wrap">
+  <h2>Chọn môn, lớp – nhận đề xuất gói</h2>
+  <p class="lead">Mua theo gói cho cả học kì, hoặc mua lẻ từ 5 phiếu. Có thể thêm nhiều môn vào cùng một đơn.</p>
+  <ul class="perks" aria-label="Quyền lợi khi mua">
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Không giới hạn học sinh</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Không giới hạn lớp học</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Mua một lần, dùng nhiều năm</li>
+  </ul>
+  <div class="grid">
+   <div class="panel">
+    <div class="q two">
+     <div><label for="lop" style="font-weight:700;display:block;margin-bottom:10px">Lớp</label><select id="lop"></select></div>
+     <div><label for="mon" style="font-weight:700;display:block;margin-bottom:10px">Môn</label><select id="mon"></select></div>
+    </div>
+    <div class="q" id="monKhacBox" hidden><label for="monKhac">Tên môn</label><input id="monKhac" placeholder="VD: Âm nhạc"></div>
+    <div class="q"><label for="sach">Bộ sách</label><select id="sach"><option>Kết nối tri thức với cuộc sống</option><option>Chân trời sáng tạo</option><option>Cánh Diều</option><option>Bộ sách khác (ghi ở phần ghi chú)</option></select></div>
+    <div class="q"><span class="lbl">Cách mua</span>
+     <div class="seg" role="group" aria-label="Cách mua"><button type="button" id="mGoi" aria-pressed="true">Theo gói</button><button type="button" id="mLe" aria-pressed="false">Mua lẻ theo phiếu</button></div>
+    </div>
+
+    <div id="paneGoi">
+     <div class="rec" id="rec"></div>
+     <div class="pk" id="pk"></div>
+    </div>
+
+    <div id="paneLe" class="hide">
+     <div class="q"><span class="lbl">Số phiếu <small>(tối thiểu 5 phiếu · 30.000đ/phiếu)</small></span>
+      <div class="stepper"><button type="button" id="minus" aria-label="Bớt 1 phiếu">−</button><input id="soPhieu" type="number" inputmode="numeric" min="5" value="5" aria-label="Số phiếu"><button type="button" id="plus" aria-label="Thêm 1 phiếu">+</button></div>
+     </div>
+     <div class="q"><span class="lbl">Nội dung phiếu</span>
+      <div class="seg" role="group" aria-label="Nội dung phiếu"><button type="button" id="nBai" aria-pressed="true">Chọn bài trong SGK</button><button type="button" id="nTl" aria-pressed="false">Theo tài liệu của tôi</button></div>
+     </div>
+     <div class="q" id="boxBai"><label for="dsBai">Các bài cần làm phiếu</label><textarea id="dsBai" placeholder="VD: Bài 14, Bài 15, Bài 16, Bài 17, Bài 18 – hoặc ghi tên bài"></textarea></div>
+     <div class="q hide" id="boxTl"><label for="moTa">Tài liệu của thầy cô</label><textarea id="moTa" placeholder="VD: 5 đề kiểm tra 15 phút, mỗi đề 10 câu. Tôi sẽ gửi file Word qua Zalo."></textarea><p class="note" style="margin-top:6px">Gửi file Word, PDF hoặc ảnh chụp qua Zalo khi gửi đơn. Mỗi phiếu làm từ một phần tài liệu thầy cô đưa.</p></div>
+    </div>
+
+    <div class="rec hide" id="recLe"><span id="recLeTxt"></span><br><button type="button" class="btn b-vio" id="toK1" style="margin-top:10px;min-height:44px">Chọn gói Học kì 1 – 500.000đ</button></div>
+    <div class="sum"><div><span id="sumLbl">Thành tiền</span><br><b id="sumNow">1.450.000đ</b></div><button type="button" class="btn b-vio" id="add">Thêm vào đơn</button></div>
+   </div>
+
+   <aside class="panel cart" aria-label="Đơn đăng ký">
+    <h3>Đơn của thầy cô</h3>
+    <div id="lines"></div>
+    <div class="sum" style="border:0;padding-top:4px"><span>Tổng cộng</span><b id="total">0đ</b></div>
+    <p class="note" style="margin:0 0 6px">Không giới hạn học sinh, không giới hạn lớp học. Mua một lần, dùng nhiều năm.</p>
+    <form class="form" id="form" novalidate>
+     <p class="tlbl">Thẻ giáo viên trên phiếu của thầy cô</p>
+     <div class="tcard" aria-live="polite">
+      <div class="tav" id="tAv"><span id="tIni">TM</span><img id="tImg" alt="Ảnh thẻ giáo viên" hidden></div>
+      <div class="tinfo">
+       <b id="tTruong" class="ph">TRƯỜNG TIỂU HỌC MẪU</b>
+       <span>HỌ VÀ TÊN: <i id="tTen" class="ph">NGUYỄN THỊ MAI</i></span>
+       <span id="tLop" class="ph">LỚP 3A</span>
+       <span>MAIL: <i id="tMail" class="ph">cogiao.mau@example.com</i></span>
+       <span>SĐT: <i id="tSdt" class="ph">0900 000 000</i></span>
+      </div>
+     </div>
+     <p class="tsub" id="tSub">Toán 3 · Phiếu bài tập Online</p>
+     <label for="ten">Họ và tên giáo viên *</label><input id="ten" autocomplete="name" placeholder="VD: Nguyễn Thị Mai">
+     <label for="truong">Trường *</label><input id="truong" placeholder="VD: Trường Tiểu học Kim Đồng">
+     <label for="lopDay">Lớp hoặc khối dạy</label><input id="lopDay" placeholder="VD: Lớp 3A hoặc Khối 5">
+     <div class="two"><div><label for="sdt">Số điện thoại / Zalo *</label><input id="sdt" inputmode="tel" autocomplete="tel"></div><div><label for="mail">Email</label><input id="mail" type="email" autocomplete="email"></div></div>
+     <label for="anh">Ảnh in trên thẻ</label>
+     <div class="upl"><input id="anh" type="file" accept="image/*"><button type="button" class="btn b-ghost" id="anhBtn">Chọn ảnh</button><span id="anhTen">Chưa chọn ảnh – thẻ hiện chữ viết tắt tên</span><button type="button" class="rm hide" id="anhXoa">Bỏ ảnh</button></div>
+     <label for="ghichu">Ghi chú</label><textarea id="ghichu" placeholder="Thời gian cần dùng, yêu cầu riêng…"></textarea>
+     <p class="err" id="err" role="alert"></p>
+     <button class="btn b-yel" type="submit" style="width:100%">Gửi đơn đăng ký</button>
+    </form>
+    <div class="done hide" id="done">
+     <b>Đơn đã sẵn sàng.</b> Bấm sao chép rồi dán vào Zalo gửi cho Thành Đô. Nếu đã chọn ảnh cho thẻ, gửi kèm ảnh đó trong tin nhắn Zalo.
+     <pre id="orderTxt"></pre>
+     <div class="cta" style="margin-top:0"><button type="button" class="btn b-vio" id="copy">Sao chép đơn</button><a class="btn b-ghost" href="https://zalo.me/0364916102" target="_blank" rel="noopener">Mở Zalo 0364916102</a></div>
+     <p class="note" id="copyMsg"></p>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="hoidap">
+ <div class="wrap">
+  <h2>Thầy cô hay hỏi</h2>
+  <div class="faq">
+   <div><h3>Học sinh có cần cài gì không?</h3><p>Không. Mở link bằng trình duyệt trên điện thoại, máy tính bảng hay máy tính đều làm được.</p></div>
+   <div><h3>Nhiều em nộp cùng lúc có mất kết quả không?</h3><p>Kết quả gửi khi nộp; mạng chập chờn thì phiếu tự gửi lại. Bài đang làm dở cũng ghi vào file với trạng thái "Đang làm".</p></div>
+   <div><h3>Phiếu có bám sách giáo khoa không?</h3><p>Mỗi bài trong SGK một phiếu, theo đúng thứ tự bài; đề ôn đặt sau bài cuối của mỗi giai đoạn.</p></div>
+   <div><h3>Phiếu có tên của tôi không?</h3><p>Có. Đầu phiếu là thẻ giáo viên với tên, trường, ảnh của thầy cô; link cũng mang tên thầy cô.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">
+  <div><b>Phiếu bài tập Online</b><br>Phiếu tương tác tự động chấm điểm, báo cáo về Google Sheet.</div>
+  <div>Liên hệ: <b>Thành Đô</b> · Zalo <a href="https://zalo.me/0364916102" target="_blank" rel="noopener" style="color:#FFC94D">0364916102</a></div>
+  <a class="btn b-yel" href="#mua">Đặt hàng ngay</a>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vnd=n=>n.toLocaleString('vi-VN')+'đ';
+const B='https://phieubaitaponline.github.io/dungthu/';
+
+/* phiếu mẫu dùng thử (theo trang "Link bài tập" của file báo cáo mẫu) */
+const D=[
+[1,'Toán 1','Bài 25. Dài hơn, ngắn hơn','Bài học · 10 câu · có giọng đọc','toan1-bai25'],
+[1,'Toán 1','Đề ôn Cuối học kì 1 – Đề 1','Đề ôn · 14 câu · có giọng đọc','toan1-ck1de1'],
+[1,'Tiếng Việt 1','Bài 9. Ơ ơ, dấu ngã','Bài học · 12 câu · có giọng đọc','tiengviet1-bai09'],
+[2,'Toán 2','Bài 29. Ngày – giờ, giờ – phút','Bài học · 12 câu','toan2-bai29'],
+[2,'Toán 2','Đề ôn Cuối học kì 1 – Đề 5','Đề ôn · 16 câu','toan2-ck1de5'],
+[2,'Tiếng Việt 2','Bài 3. Niềm vui của Bi và Bống','Bài học · 18 câu · có giọng đọc','tiengviet2-bai03'],
+[2,'Tiếng Việt 2','Đề ôn Cuối học kì 1 – Đề 1','Đề ôn · 22 câu · có giọng đọc','tiengviet2-ck1de1'],
+[3,'Toán 3','Bài 14. Một phần mấy','Bài học · 18 câu','toan3-bai14'],
+[3,'Toán 3','Đề ôn Cuối học kì 1 – Đề 1','Đề ôn · 22 câu','toan3-ck1de1'],
+[3,'Tiếng Việt 3','Bài 22. Để cháu nắm tay ông','Bài học · 18 câu','tiengviet3-bai22'],
+[3,'Tiếng Việt 3','Đề ôn Cuối học kì 1 – Đề 1','Đề ôn · 22 câu','tiengviet3-ck1de1'],
+[4,'Toán 4','Bài 53. Khái niệm phân số','Bài học · 18 câu','toan4-bai53'],
+[4,'Toán 4','Đề ôn Cuối học kì 1 – Đề 1','Đề ôn · 22 câu','toan4-ck1de1'],
+[4,'Tiếng Việt 4','Bài 35. Ông Bụt đã đến','Bài học · 18 câu','tiengviet4-bai35'],
+[4,'Tiếng Việt 4','Đề ôn Cuối học kì 1 – Đề 1','Đề ôn · 22 câu','tiengviet4-ck1de1'],
+[4,'Tiếng Anh 4','Unit 2. Time and daily routines','Bài học · 18 câu · có bài nghe','tienganh4-bai03'],
+[4,'Tiếng Anh 4','Đề ôn Cuối học kì 1 – Đề 1','Đề ôn · 22 câu · có bài nghe','tienganh4-ck1de1'],
+[5,'Toán 5','Bài 29. Luyện tập chung','Bài học · 18 câu','toan5-bai29'],
+[5,'Toán 5','Đề ôn Giữa học kì 2 – Đề 1','Đề ôn · 22 câu','toan5-gk2de1'],
+[5,'Tiếng Việt 5','Bài 35. Hạt gạo làng ta','Bài học · 18 câu','tiengviet5-bai35'],
+[5,'Tiếng Việt 5','Đề ôn Cuối năm – Đề 1','Đề ôn · 22 câu','tiengviet5-cnde1'],
+[5,'Tiếng Anh 5','Unit 18. Means of transport','Bài học · 18 câu · có bài nghe','tienganh5-bai36'],
+[5,'Tiếng Anh 5','Đề ôn Giữa học kì 1 – Đề 1','Đề ôn · 22 câu · có bài nghe','tienganh5-gk1de1'],
+[5,'Khoa học 5','Bài 9. Mạch điện đơn giản','Bài học · 18 câu','khoahoc5-bai09'],
+[5,'Lịch sử và Địa lí 5','Bài 3. Biển, đảo Việt Nam','Bài học · 18 câu (Địa lí)','lsdl5-bai03'],
+[5,'Lịch sử và Địa lí 5','Bài 15. Chiến dịch Điện Biên Phủ năm 1954','Bài học · 18 câu (Lịch sử)','lsdl5-bai15'],
+[6,'Toán 6','Bài 37. Số đo góc','Bài học · 18 câu','toan6-bai37'],
+[6,'Toán 6','Đề ôn Cuối năm – Đề 1','Đề ôn · 22 câu','toan6-cnde1'],
+[6,'Tiếng Anh 6','Unit 2. My house','Bài học · 22 câu · có bài nghe','tienganh6-bai03'],
+[7,'Toán 7','Bài 13. Hai tam giác bằng nhau','Bài học · 18 câu','toan7-bai13'],
+[7,'Toán 7','Đề ôn Cuối năm – Đề 1','Đề ôn · 22 câu','toan7-cnde1'],
+[7,'Tiếng Anh 7','Unit 5. Food and drink','Bài học · 22 câu · có bài nghe','tienganh7-bai10'],
+[9,'Toán 9','Bài 11. Tỉ số lượng giác của góc nhọn','Bài học · 18 câu','toan9-bai11'],
+[9,'Toán 9','Đề ôn Cuối học kì 1 – Đề 1','Đề ôn · 22 câu','toan9-ck1de1'],
+[9,'Ngữ văn 9','Đề ôn Cuối học kì 1 – Đề 1','Đề ôn · 22 câu','nguvan9-ck1de1'],
+[9,'Tiếng Anh 9','Unit 4. Remembering the past','Bài học · 22 câu · có bài nghe','tienganh9-unit04'],
+[9,'Tiếng Anh 9','Unit 4 – dạng đề thi vào lớp 10','Đề · 40 câu trắc nghiệm','tienganh9-unit04-vao10'],
+[9,'KHTN 9','Bài 8. Thấu kính','Bài học · 22 câu (Vật lí)','khtn9-bai08'],
+[9,'KHTN 9','Bài 19. Dãy hoạt động hoá học','Bài học · 22 câu (Hoá học)','khtn9-bai19'],
+[9,'KHTN 9','Bài 37. Các quy luật di truyền của Mendel','Bài học · 22 câu (Sinh học)','khtn9-bai37'],
+[10,'Vật lí 10','Bài 9. Chuyển động thẳng biến đổi đều','Bài học · 22 câu','vatli10-bai09'],
+[10,'Vật lí 10','Bài 9 – cấu trúc đề thi THPT','Đề · 28 câu · nộp mới chấm','vatli10-bai09-thpt'],
+[11,'Toán 11','Bài 3. Hàm số lượng giác','Bài học · 22 câu','toan11-bai03'],
+[11,'Toán 11','Đề ôn Giữa học kì 1 – cấu trúc thi THPT','Đề · 22 câu · nộp mới chấm','toan11-gk1de1'],
+[11,'Sinh học 11','Bài 10. Tuần hoàn ở động vật','Bài học · 22 câu','sinhhoc11-bai10'],
+[11,'Sinh học 11','Bài 10 – cấu trúc đề thi THPT','Đề · 28 câu · nộp mới chấm','sinhhoc11-bai10-thpt'],
+[12,'Toán 12','Bài 1. Tính đơn điệu và cực trị của hàm số','Bài học · 18 câu','toan12-bai01'],
+[12,'Toán 12','Bài 1 – cấu trúc đề thi THPT','Đề · 22 câu · nộp mới chấm','toan12-bai01-thpt'],
+[12,'Ngữ văn 12','Bài 1. Khả năng lớn lao của tiểu thuyết','Bài học · 22 câu','nguvan12-bai01'],
+[12,'Ngữ văn 12','Bài 1 – cấu trúc đề thi THPT','Đề · 22 câu · nộp mới chấm','nguvan12-bai01-thpt'],
+[12,'Vật lí 12','Bài 9. Định luật Boyle','Bài học · 22 câu','vatli12-bai09'],
+[12,'Vật lí 12','Bài 9 – cấu trúc đề thi THPT','Đề · 28 câu · nộp mới chấm','vatli12-bai09-thpt'],
+[12,'Hoá học 12','Bài 1. Ester – Lipid','Bài học · 22 câu','hoahoc12-bai01'],
+[12,'Hoá học 12','Bài 1 – cấu trúc đề thi THPT','Đề · 28 câu · nộp mới chấm','hoahoc12-bai01-thpt']];
+$('#fDemo').textContent=D.length;
+
+let gDemo=3;
+function drawChips(){
+ const gs=[1,2,3,4,5,6,7,8,9,10,11,12];
+ $('#gradeChips').innerHTML=gs.map(g=>`<button type="button" class="chip" aria-pressed="${g===gDemo}" data-g="${g}">Lớp ${g}</button>`).join('');
+ const L=D.filter(d=>d[0]===gDemo);
+ $('#demos').innerHTML=L.length?L.map(d=>`<a class="demo" href="${B+d[4]}/" target="_blank" rel="noopener"><span class="m">${esc(d[1])}</span><span class="x"><b>${esc(d[2])}</b><span>${esc(d[3])}</span></span><span class="go">Làm thử ↗</span></a>`).join('')
+  :`<p class="empty">Lớp ${gDemo} chưa có phiếu mẫu đăng sẵn. Nhắn Zalo 0364916102 tên môn để nhận phiếu mẫu, hoặc chọn lớp khác để xem cách phiếu hoạt động.</p>`;
+}
+$('#gradeChips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;gDemo=+b.dataset.g;drawChips();});
+drawChips();
+
+const rail=$('#rail');
+const slide=dir=>rail.scrollBy({left:dir*(rail.querySelector('.card').offsetWidth+22),behavior:'smooth'});
+$('#prev').onclick=()=>slide(-1);$('#next').onclick=()=>slide(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){slide(1);e.preventDefault()}if(e.key==='ArrowLeft'){slide(-1);e.preventDefault()}});
+
+/* báo cáo minh hoạ: d=Đ, h=Đ2, s=S, -=chưa làm */
+const R=[
+['14/11 19:02','3A','Phạm Gia Hân','12p40s','ddddddddhddddddddd'],
+['14/11 19:15','3A','Lê Minh Quân','15p05s','dddhddsdddhdddddsd'],
+['14/11 20:31','3A','Trần Khánh Linh','17p20s','ddddhdsdddddddddsh'],
+['15/11 07:48','3A','Võ Anh Thư','11p52s','dddddddddddddddddd'],
+['15/11 18:10','3A','Đặng Quốc Bảo','6p10s','dddddhdds---------'],
+['15/11 20:44','3A','Hoàng Mai Chi','21p33s','ddhsdhsssdhsdsssdh'],
+['16/11 06:55','3A','Ngô Đức Huy','14p18s','dddddsshdddddddddd']];
+const N=18,lab={d:'Đ',h:'Đ2',s:'S','-':'–'},cls={d:'cd',h:'ch',s:'cs','-':'cn'};
+const sc=a=>{const s=[...a];return Math.round((s.filter(x=>x==='d').length+.5*s.filter(x=>x==='h').length)/N*100)/10};
+const done=r=>!r[4].includes('-');
+const wrong=Array.from({length:N},(_,i)=>R.filter(r=>r[4][i]==='s').length);
+const hot=wrong.indexOf(Math.max(...wrong));
+const tried=R.filter(r=>r[4][hot]!=='-').length;
+const fmt=n=>String(n).replace('.',',');
+$('#gTable').innerHTML='<tr><th>Cập nhật lúc</th><th>Lớp</th><th>Họ và tên</th><th>Điểm</th><th>Trạng thái</th><th>Thời gian</th>'+
+ Array.from({length:N},(_,i)=>`<th class="q${i===hot?' hot':''}">C${i+1}</th>`).join('')+'</tr>'+
+ R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${esc(r[2])}</td><td class="n">${fmt(sc(r[4]))}</td><td>${done(r)?'Đã nộp':'Đang làm'}</td><td class="n">${r[3]}</td>`+
+ [...r[4]].map(x=>`<td class="q"><span class="c ${cls[x]}" style="width:100%">${lab[x]}</span></td>`).join('')+'</tr>').join('');
+const sub=R.filter(done),avg=sub.reduce((a,r)=>a+sc(r[4]),0)/sub.length;
+const low=sub.filter(r=>sc(r[4])<5).map(r=>r[2]);
+$('#reads').innerHTML=[
+ [`${sub.length}/${R.length}`,`em đã nộp; ${R.length-sub.length} em đang làm dở – thầy cô biết ngay em nào chưa xong.`],
+ [fmt(Math.round(avg*10)/10),'điểm trung bình bài đã nộp, trang Thống kê tự tính lại sau mỗi lượt nộp.'],
+ [`Câu ${hot+1}`,`${wrong[hot]}/${tried} em sai – cột câu được tô màu nên nhìn là thấy câu cả lớp cần giảng lại.`],
+ [`${low.length} em`,`đã nộp nhưng dưới 5 điểm (${low.map(esc).join(', ')}) – trang Thống kê đưa vào danh sách cần ôn lại.`]
+].map(([a,b])=>`<div class="read"><b class="big">${a}</b><p>${b}</p></div>`).join('');
+
+/* môn theo lớp */
+const SUBJ=g=>g<=2?['Toán','Tiếng Việt','Tiếng Anh','Tự nhiên và Xã hội','Đạo đức']
+ :g===3?['Toán','Tiếng Việt','Tiếng Anh','Tự nhiên và Xã hội','Tin học','Công nghệ','Đạo đức']
+ :g<=5?['Toán','Tiếng Việt','Tiếng Anh','Khoa học','Lịch sử và Địa lí','Tin học','Công nghệ','Đạo đức']
+ :g<=9?['Toán','Ngữ văn','Tiếng Anh','Khoa học tự nhiên','Lịch sử và Địa lí','Giáo dục công dân','Tin học','Công nghệ']
+ :['Toán','Ngữ văn','Tiếng Anh','Vật lí','Hoá học','Sinh học','Lịch sử','Địa lí','Giáo dục kinh tế và pháp luật','Tin học'];
+const lop=$('#lop'),mon=$('#mon');
+lop.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">Lớp ${i+1}</option>`).join('');
+lop.value='3';
+function fillMon(){const g=+lop.value,cur=mon.value;mon.innerHTML=SUBJ(g).map(s=>`<option>${s}</option>`).join('')+'<option value="khac">Môn khác…</option>';if([...mon.options].some(o=>o.value===cur))mon.value=cur;monChange();}
+function monChange(){$('#monKhacBox').hidden=mon.value!=='khac';render();}
+lop.onchange=fillMon;mon.onchange=monChange;
+const monName=()=>mon.value==='khac'?($('#monKhac').value.trim()||'Môn khác'):mon.value;
+$('#monKhac').oninput=render;
+
+const P=[
+ {id:'k1',ten:'Học kì 1',gia:500000,mo:'Mỗi bài học kì 1 trong SGK một phiếu.'},
+ {id:'k2',ten:'Học kì 2',gia:500000,mo:'Mỗi bài học kì 2 trong SGK một phiếu.'},
+ {id:'de',ten:'Bộ đề ôn kiểm tra',gia:500000,mo:'20 đề: Giữa kì 1, Cuối kì 1, Giữa kì 2, Cuối năm – mỗi giai đoạn 5 đề.'}];
+const FULL=1450000;
+const mth=new Date().getMonth()+1;
+const recIds=mth>=1&&mth<=5?['k2','de']:['k1','k2','de'];
+let mode='goi',pick=new Set(recIds),nguon='bai';
+
+function render(){
+ const g=+lop.value,thpt=g>=10;
+ const m=monName();
+ $('#rec').innerHTML=recIds.length===3
+  ?`<b>Đề xuất cho ${esc(m)} ${g}: Trọn bộ cả năm – ${vnd(FULL)}.</b> Đủ phiếu cho mọi bài của học kì 1, học kì 2 và bộ đề ôn kiểm tra; rẻ hơn mua từng gói ${vnd(1500000-FULL)}. Mua một lần, dùng được nhiều năm.`
+  :`<b>Đề xuất cho ${esc(m)} ${g}: Học kì 2 + Bộ đề ôn kiểm tra – ${vnd(1000000)}.</b> Đủ phiếu cho mọi bài học kì 2 và 20 đề ôn kiểm tra. Mua một lần, dùng được nhiều năm.`;
+ $('#pk').innerHTML=P.map(p=>`<label class="pkg"><input type="checkbox" data-p="${p.id}" ${pick.has(p.id)?'checked':''}><span class="x"><b>${p.ten}</b>${recIds.length<3&&recIds.includes(p.id)?'<span class="tag">Đề xuất</span>':''}<p>${p.id==='de'&&thpt?'20 đề theo cấu trúc đề thi tốt nghiệp THPT: trắc nghiệm, Đúng/Sai, trả lời ngắn.':p.mo}</p></span><span class="pr">${vnd(p.gia)}</span></label>`).join('')+
+  `<label class="pkg full"><input type="checkbox" id="all" ${pick.size===3?'checked':''}><span class="x"><b>Trọn bộ cả năm</b><span class="tag">${recIds.length===3?'Đề xuất · ':''}Tiết kiệm ${vnd(1500000-FULL)}</span><p>Cả 3 gói trên cho 1 môn – 1 lớp – cả năm học.</p></span><span class="pr">${vnd(FULL)}</span></label>`;
+ $('#sumNow').textContent=vnd(price());
+ const le=soPhieu()*30000,showLe=mode==='le'&&nguon==='bai'&&le>500000;
+ $('#recLe').classList.toggle('hide',!showLe);
+ if(showLe)$('#recLeTxt').innerHTML=`<b>Mua gói Học kì 1 tiết kiệm hơn.</b> ${soPhieu()} phiếu lẻ là ${vnd(le)}, còn gói Học kì 1 chỉ ${vnd(500000)} mà có phiếu cho tất cả các bài học kì 1 – rẻ hơn ${vnd(le-500000)}.`;
+ $('#sumLbl').textContent=mode==='goi'?(pick.size===3?'Trọn bộ cả năm':'Thành tiền'):`${soPhieu()} phiếu × 30.000đ`;
+}
+const soPhieu=()=>Math.max(5,parseInt($('#soPhieu').value)||5);
+function price(){if(mode==='le')return soPhieu()*30000;if(pick.size===3)return FULL;return [...pick].reduce((a,id)=>a+P.find(p=>p.id===id).gia,0);}
+$('#pk').addEventListener('change',e=>{const t=e.target;if(t.id==='all'){pick=t.checked?new Set(['k1','k2','de']):new Set();}else if(t.dataset.p){t.checked?pick.add(t.dataset.p):pick.delete(t.dataset.p);}render();});
+
+const setMode=v=>{mode=v;$('#mGoi').setAttribute('aria-pressed',v==='goi');$('#mLe').setAttribute('aria-pressed',v==='le');$('#paneGoi').classList.toggle('hide',v!=='goi');$('#paneLe').classList.toggle('hide',v!=='le');render();};
+$('#mGoi').onclick=()=>setMode('goi');$('#mLe').onclick=()=>setMode('le');
+$('#toK1').onclick=()=>{pick=new Set(['k1']);setMode('goi');$('#paneGoi').scrollIntoView({behavior:'smooth',block:'nearest'});};
+const setNguon=v=>{nguon=v;render();$('#nBai').setAttribute('aria-pressed',v==='bai');$('#nTl').setAttribute('aria-pressed',v==='tl');$('#boxBai').classList.toggle('hide',v!=='bai');$('#boxTl').classList.toggle('hide',v!=='tl');};
+$('#nBai').onclick=()=>setNguon('bai');$('#nTl').onclick=()=>setNguon('tl');
+const sp=$('#soPhieu');
+$('#minus').onclick=()=>{sp.value=Math.max(5,soPhieu()-1);render();};
+$('#plus').onclick=()=>{sp.value=soPhieu()+1;render();};
+sp.oninput=render;sp.onblur=()=>{sp.value=soPhieu();render();};
+$('#dsBai').oninput=()=>{const n=$('#dsBai').value.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).length;if(n>soPhieu()){sp.value=n;render();}};
+
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('pbto_don')||'[]')}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem('pbto_don',JSON.stringify(cart))}catch(e){}};
+function drawCart(){
+ $('#lines').innerHTML=cart.length?cart.map((c,i)=>`<div class="line"><span><b style="white-space:normal">${esc(c.mon)} ${c.lop}</b><br><span style="color:var(--soft);font-size:14px">${esc(c.mota)}</span><br><button type="button" class="rm" data-i="${i}">Bỏ khỏi đơn</button></span><b>${vnd(c.gia)}</b></div>`).join('')
+  :'<p class="empty">Chưa có môn nào. Chọn lớp, môn, gói rồi bấm “Thêm vào đơn”.</p>';
+ $('#total').textContent=vnd(cart.reduce((a,c)=>a+c.gia,0));
+}
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;cart.splice(+b.dataset.i,1);save();drawCart();});
+$('#add').onclick=()=>{
+ const g=+lop.value,m=monName(),s=$('#sach').value;let mota;
+ if(mode==='goi'){
+  if(!pick.size){$('#err').textContent='Chọn ít nhất 1 gói trước khi thêm vào đơn.';return;}
+  mota=pick.size===3?'Trọn bộ cả năm (Học kì 1 + Học kì 2 + Bộ đề)':P.filter(p=>pick.has(p.id)).map(p=>p.ten).join(' + ');
+ }else{
+  const n=soPhieu(),nd=nguon==='bai'?($('#dsBai').value.trim()?'bài: '+$('#dsBai').value.trim():'bài: sẽ báo sau'):('theo tài liệu riêng'+($('#moTa').value.trim()?': '+$('#moTa').value.trim():''));
+  mota=`Mua lẻ ${n} phiếu × 30.000đ – ${nd}`;
+ }
+ cart.push({lop:g,mon:m,sach:s,mota:mota+' · '+s,gia:price()});
+ $('#err').textContent='';save();drawCart();
+ if(window.innerWidth<980)$('.cart').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>$('#'+id).value.trim();
+ if(!cart.length){$('#err').textContent='Đơn chưa có môn nào – bấm “Thêm vào đơn” ở khung bên cạnh.';return;}
+ if(!v('ten')||!v('truong')||!v('sdt')){$('#err').textContent='Thầy cô điền họ tên, trường và số điện thoại/Zalo giúp.';return;}
+ $('#err').textContent='';
+ const t=['ĐĂNG KÝ PHIẾU BÀI TẬP ONLINE','Giáo viên: '+v('ten'),'Trường: '+v('truong'),'SĐT/Zalo: '+v('sdt'),...(v('lopDay')?['Lớp/khối dạy: '+v('lopDay')]:[]),...(v('mail')?['Email: '+v('mail')]:[]),'Ảnh thẻ giáo viên: '+(anhCo?'có – gửi kèm qua Zalo':'chưa có (dùng chữ viết tắt tên)'),'',
+  ...cart.map((c,i)=>`${i+1}) ${c.mon} ${c.lop} – ${c.mota} – ${vnd(c.gia)}`),'',
+  'Tổng cộng: '+vnd(cart.reduce((a,c)=>a+c.gia,0)),'(Không giới hạn học sinh, không giới hạn lớp học – mua một lần, dùng nhiều năm)'];
+ if(v('ghichu'))t.push('Ghi chú: '+v('ghichu'));
+ $('#orderTxt').textContent=t.join('\n');
+ $('#done').classList.remove('hide');$('#copyMsg').textContent='';
+ $('#done').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('#orderTxt').textContent);$('#copyMsg').textContent='Đã sao chép. Mở Zalo, dán vào ô chat và gửi.';}
+ catch(e){const r=document.createRange();r.selectNodeContents($('#orderTxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#copyMsg').textContent='Trình duyệt chặn sao chép tự động – nội dung đơn đã được bôi đen, bấm giữ để sao chép.';}
+};
+
+
+/* thẻ giáo viên xem trước */
+const T=(id,val,ph,up)=>{const el=$('#'+id);el.textContent=val?(up?val.toUpperCase():val):ph;el.classList.toggle('ph',!val);};
+function drawCard(){
+ const v=id=>$('#'+id).value.trim();
+ const ten=v('ten'),tr=v('truong');
+ T('tTruong',tr,'TRƯỜNG TIỂU HỌC MẪU',1);
+ T('tTen',ten,'NGUYỄN THỊ MAI',1);
+ T('tLop',v('lopDay'),'LỚP 3A',1);
+ T('tMail',v('mail'),'cogiao.mau@example.com',0);
+ T('tSdt',v('sdt'),'0900 000 000',0);
+ const w=ten.split(/\s+/).filter(Boolean);
+ $('#tIni').textContent=w.length?((w.length>1?w[w.length-2][0]:'')+w[w.length-1][0]).toUpperCase():'TM';
+ $('#tSub').textContent=monName()+' '+lop.value+' · Phiếu bài tập Online';
+}
+['ten','truong','lopDay','mail','sdt','monKhac'].forEach(id=>$('#'+id).addEventListener('input',drawCard));
+lop.addEventListener('change',drawCard);mon.addEventListener('change',drawCard);
+let anhCo=false;
+$('#anhBtn').onclick=()=>$('#anh').click();
+$('#anh').onchange=()=>{
+ const f=$('#anh').files[0];if(!f)return;
+ if(!f.type.startsWith('image/')){$('#anhTen').textContent='Tệp này không phải ảnh – chọn ảnh JPG hoặc PNG.';return;}
+ const r=new FileReader();
+ r.onload=()=>{$('#tImg').src=r.result;$('#tImg').hidden=false;$('#tIni').hidden=true;$('#anhTen').textContent=f.name;$('#anhXoa').classList.remove('hide');anhCo=true;};
+ r.readAsDataURL(f);
+};
+$('#anhXoa').onclick=()=>{$('#anh').value='';$('#tImg').hidden=true;$('#tImg').removeAttribute('src');$('#tIni').hidden=false;$('#anhTen').textContent='Chưa chọn ảnh – thẻ hiện chữ viết tắt tên';$('#anhXoa').classList.add('hide');anhCo=false;};
+drawCard();
+fillMon();drawCart();drawCard();
+const fab=$('#fab');
+if('IntersectionObserver' in window){const fabObs=new IntersectionObserver(es=>{for(const en of es)fab.classList.toggle('off',en.isIntersecting)},{threshold:0.15});fabObs.observe($('#mua'));}
+}
+</script>
+</body>
+</html>
