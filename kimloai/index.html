@@ -62,9 +62,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:18
   <div class="board" id="board">
     <div class="grid" id="grid"></div>
     <div class="final" id="final">
-      <div class="q">Công trình bí ẩn là gì? Được làm chủ yếu từ kim loại nào? Vì sao?</div>
+      <div class="q">Công trình bí ẩn là gì? Khung cầu được làm chủ yếu từ kim loại nào?</div>
       <button class="btn" id="showAns">Xem đáp án</button>
-      <div class="a">Cầu Long Biên (Hà Nội) – khung cầu bằng thép, thành phần chính là sắt (Fe): bền, chịu lực tốt. Cầu đã hơn 120 năm tuổi.</div>
+      <div class="a">Cầu Long Biên (Hà Nội) – khung cầu bằng thép, thành phần chính là sắt (Fe) – đúng ứng dụng của sắt trong Hình 4.6: công trình xây dựng. Cầu đã hơn 120 năm tuổi.</div>
     </div>
   </div>
   <div class="score" id="score"></div>
@@ -86,19 +86,40 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:18
 .called{display:flex;flex-wrap:wrap;gap:5px;font-size:14px;min-height:28px}
 .called span{background:#0f2a4a;border:1px solid #2c5c92;border-radius:8px;padding:1px 7px}
 .side .btn{width:100%}
+.num.name{font-size:clamp(26px,2.6vw,36px);line-height:1.15}
+.listbox{margin-top:10px;border-top:2px dashed #2c5c92;padding-top:10px}
+.listbox summary{cursor:pointer;font-weight:800;font-size:16px;min-height:44px;display:flex;align-items:center;gap:6px}
+.listbox textarea{width:100%;min-height:160px;font:15px/1.4 inherit;font-family:inherit;padding:8px 10px;border-radius:10px;border:2px solid #2c5c92;background:#0f2a4a;color:#fff;resize:vertical}
+.listbox .hint{color:var(--muted);font-size:13px;margin:6px 0}
+.listbox .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.listbox .acts .btn{width:auto;flex:1 1 auto;font-size:15px;padding:8px 12px}
+.listinfo{font-size:14px;color:var(--gold);min-height:20px;margin-top:6px}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 </style>
 <aside class="side" aria-label="Vòng quay gọi học sinh">
   <h2>Vòng quay gọi bạn</h2>
-  <p>Quay để chọn số thứ tự HS (theo sổ điểm danh) trả lời câu hỏi.</p>
+  <p id="sideHint">Quay để chọn số thứ tự HS (theo sổ điểm danh) trả lời câu hỏi.</p>
   <div class="wheelbox"><canvas id="wheel" width="660" height="660"></canvas><div class="pointer"></div></div>
   <div class="num" id="num">?</div>
   <div class="numlab" id="numlab">Bấm “Quay” để chọn bạn trả lời</div>
   <button class="btn" id="spin">Quay</button>
   <div class="row">
-    <label for="n">Sĩ số lớp:</label><input type="number" id="n" min="2" max="60" value="50">
+    <label for="n" id="nlab">Sĩ số lớp:</label><input type="number" id="n" min="2" max="60" value="50">
     <label><input type="checkbox" id="skip" checked> Không gọi lại bạn đã trả lời</label>
   </div>
   <div class="called" id="called"></div>
+  <details class="listbox" id="listbox">
+    <summary>📋 Danh sách lớp (quay theo tên)</summary>
+    <div class="hint">Tải file Excel (.xlsx), .csv hoặc .txt; hoặc bôi đen cột họ tên trong Excel rồi dán vào ô dưới (mỗi dòng 1 bạn). Danh sách chỉ lưu trên máy này, không gửi đi đâu.</div>
+    <label class="btn ghost filebtn" style="display:flex;align-items:center;justify-content:center">📂 Chọn file danh sách<input type="file" id="file" accept=".xlsx,.xls,.csv,.txt"></label>
+    <textarea id="names" placeholder="Nguyễn Văn An&#10;Trần Thị Bình&#10;…" aria-label="Danh sách học sinh, mỗi dòng một bạn"></textarea>
+    <div class="acts">
+      <button class="btn" id="useList">Dùng danh sách này</button>
+      <button class="btn ghost" id="clearList">Bỏ, quay theo số</button>
+    </div>
+  </details>
+  <div class="listinfo" id="listinfo"></div>
 </aside>
 </main>
 
@@ -214,8 +235,11 @@ $('showAns').onclick = () => { $('final').classList.add('answered'); sOk(); };
 
 // ---- vòng quay ----
 const cv = $('wheel'), cx = cv.getContext('2d');
-let rot = 0, spinning = false, called = [];
-const N = () => Math.max(2, Math.min(60, parseInt($('n').value) || 50));
+let rot = 0, spinning = false, called = [], names = [];
+const KEY = 'kimloai_dslop';
+const N = () => names.length ? names.length : Math.max(2, Math.min(60, parseInt($('n').value) || 50));
+const given = nm => nm.trim().split(/\s+/).pop();
+const label = i => names.length ? given(names[i - 1]) : String(i);
 const WC = ['#1FA7E1', '#FF7A3D', '#43B03C', '#9B6BFF', '#FF5C8A', '#F2A93B'];
 const drawWheel = () => {
   const n = N(), R = 320, c = 330, a = 2 * Math.PI / n;
@@ -226,17 +250,89 @@ const drawWheel = () => {
     const done = called.includes(i + 1) && $('skip').checked;
     cx.fillStyle = done ? '#3b4f6b' : WC[i % 6]; cx.fill(); cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.stroke();
     cx.save(); cx.rotate(i * a + a / 2); cx.textAlign = 'right'; cx.textBaseline = 'middle';
-    cx.fillStyle = '#fff'; cx.font = `800 ${n > 40 ? 22 : n > 24 ? 28 : 36}px "Baloo 2", sans-serif`;
-    cx.fillText(i + 1, R - 14, 2); cx.restore();
+    cx.fillStyle = '#fff';
+    if (names.length) {
+      let fs = n > 40 ? 17 : n > 24 ? 21 : n > 12 ? 26 : 32;
+      const txt = label(i + 1);
+      cx.font = `800 ${fs}px "Baloo 2", sans-serif`;
+      while (fs > 11 && cx.measureText(txt).width > R - 70) { fs--; cx.font = `800 ${fs}px "Baloo 2", sans-serif`; }
+      cx.fillText(txt, R - 12, 2);
+    } else {
+      cx.font = `800 ${n > 40 ? 22 : n > 24 ? 28 : 36}px "Baloo 2", sans-serif`;
+      cx.fillText(i + 1, R - 14, 2);
+    }
+    cx.restore();
   }
   cx.restore();
   cx.beginPath(); cx.arc(c, c, 46, 0, 2 * Math.PI); cx.fillStyle = '#ffc83d'; cx.fill(); cx.lineWidth = 6; cx.strokeStyle = '#fff'; cx.stroke();
   cx.beginPath(); cx.arc(c, c, R, 0, 2 * Math.PI); cx.lineWidth = 8; cx.strokeStyle = '#d9e1ea'; cx.stroke();
 };
+const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const drawCalled = () => {
-  $('called').innerHTML = called.length ? 'Đã gọi: ' + called.map(x => `<span>${x}</span>`).join('') : '';
+  $('called').innerHTML = called.length ? 'Đã gọi: ' + called.map(x => `<span>${esc(names.length ? x + '. ' + given(names[x - 1]) : x)}</span>`).join('') : '';
   drawWheel();
 };
+const showMode = () => {
+  const on = names.length > 0;
+  $('n').disabled = on; $('n').style.opacity = on ? .45 : 1;
+  $('nlab').textContent = on ? 'Sĩ số (theo danh sách):' : 'Sĩ số lớp:';
+  if (on) $('n').value = names.length;
+  $('sideHint').textContent = on ? 'Quay để chọn tên HS trả lời câu hỏi.' : 'Quay để chọn số thứ tự HS (theo sổ điểm danh) trả lời câu hỏi.';
+  $('listinfo').textContent = on ? `Đang quay theo danh sách: ${names.length} học sinh` : '';
+};
+// ---- đọc danh sách ----
+const SKIP = /(danh\s*sách|trường|năm\s*học|sở\s|phòng\s|lớp\s*:|giáo\s*viên|tổng\s*số|ngày\s*sinh|giới\s*tính|ghi\s*chú|^stt$|họ\s*(và|&)?\s*tên|^họ\s*đệm$|^tên$|^họ$)/i;
+const rowToName = cells => {
+  const keep = cells.map(c => String(c == null ? '' : c).trim())
+    .filter(c => c && /\p{L}/u.test(c) && !/\d/.test(c) && !/^(nam|nữ|nu)$/i.test(c));
+  if (!keep.length) return '';
+  const nm = keep.join(' ').replace(/\s+/g, ' ').trim();
+  if (SKIP.test(nm) || keep.some(c => SKIP.test(c))) return '';
+  const w = nm.split(' ').length;
+  return (w >= 1 && w <= 6 && nm.length <= 40) ? nm : '';
+};
+const rowsToNames = rows => rows.map(rowToName).filter(Boolean);
+const textToRows = t => t.replace(/^﻿/, '').split(/\r?\n/).map(l => l.split(/\t|;|,/));
+const setNames = list => {
+  names = list.slice(0, 80); called = []; $('num').textContent = '?'; $('num').classList.toggle('name', names.length > 0);
+  $('numlab').textContent = 'Bấm “Quay” để chọn bạn trả lời';
+  try { names.length ? localStorage.setItem(KEY, JSON.stringify(names)) : localStorage.removeItem(KEY); } catch (e) {}
+  showMode(); drawCalled();
+};
+const loadXLSX = () => new Promise((res, rej) => {
+  if (window.XLSX) return res(window.XLSX);
+  const sc = document.createElement('script');
+  sc.src = 'xlsx.full.min.js';
+  sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('Không đọc được file Excel.'));
+  document.head.appendChild(sc);
+});
+$('file').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $('listinfo').textContent = 'Đang đọc file…';
+  try {
+    let list;
+    if (/\.(xlsx|xls)$/i.test(f.name)) {
+      const X = await loadXLSX();
+      const wb = X.read(await f.arrayBuffer(), { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      list = rowsToNames(X.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' }));
+    } else {
+      list = rowsToNames(textToRows(await f.text()));
+    }
+    if (!list.length) throw new Error('Không tìm thấy tên học sinh trong file.');
+    $('names').value = list.join('\n');
+    setNames(list);
+  } catch (err) { $('listinfo').textContent = '⚠ ' + err.message + ' Thầy cô có thể dán danh sách vào ô bên dưới.'; }
+  e.target.value = '';
+});
+$('useList').onclick = () => {
+  const list = rowsToNames(textToRows($('names').value));
+  if (!list.length) { $('listinfo').textContent = '⚠ Chưa có tên nào. Mỗi dòng ghi 1 bạn.'; return; }
+  $('names').value = list.join('\n'); setNames(list);
+};
+$('clearList').onclick = () => { $('names').value = ''; setNames([]); };
+try { const sv = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(sv) && sv.length) { names = sv; $('names').value = sv.join('\n'); $('num').classList.add('name'); } } catch (e) {}
+showMode();
 $('spin').onclick = () => {
   if (spinning) return;
   const n = N(), pool = [];
@@ -256,7 +352,12 @@ $('spin').onclick = () => {
     const seg = Math.floor(((-Math.PI / 2 - rot) % (2 * Math.PI) + 4 * Math.PI) % (2 * Math.PI) / a);
     if (seg !== lastSeg) { lastSeg = seg; tone(1200, .03, 'square', 0, .04); }
     if (p < 1) requestAnimationFrame(step);
-    else { spinning = false; called.push(pick); $('num').textContent = pick; $('numlab').textContent = 'Mời bạn số thứ tự ' + pick + ' trả lời!'; sOk(); drawCalled(); }
+    else {
+      spinning = false; called.push(pick);
+      if (names.length) { $('num').textContent = names[pick - 1]; $('numlab').textContent = `Mời bạn ${names[pick - 1]} (số ${pick}) trả lời!`; }
+      else { $('num').textContent = pick; $('numlab').textContent = 'Mời bạn số thứ tự ' + pick + ' trả lời!'; }
+      sOk(); drawCalled();
+    }
   };
   requestAnimationFrame(step);
 };
