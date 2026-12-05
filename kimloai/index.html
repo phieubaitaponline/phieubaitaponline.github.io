@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lật mảnh ghép – Kim loại</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lớp học vui, rõ ràng, chiếu lên màn hình lớn cho 50 HS
+   IDEA: bảng trò chơi truyền hình "lật mảnh ghép" đặt trong khung gỗ – kim loại
+   PICTURE: bức ảnh cầu Long Biên bị 6 mảnh màu che, bên cạnh là vòng quay gọi HS
+   COLOUR and TYPE: nền xanh đêm, mảnh ghép 6 màu tươi, chữ Baloo 2 + Be Vietnam Pro
+   LAYOUT: bảng chiếm phần lớn bên trái, vòng quay bên phải; dưới 900px xếp dọc */
+:root{color-scheme:dark;--bg:#0f2a4a;--panel:#163a63;--ink:#fff;--muted:#b9cbe4;--gold:#ffc83d;--ok:#2fb35a;--bad:#e5484d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 20% 0%,#1d4f86 0,var(--bg) 55%) fixed;color:var(--ink);font:17px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.btn,.tile,.num{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px max(3vw,14px) 6px}
+header h1{margin:0;font-size:clamp(26px,3.2vw,40px);line-height:1.05;color:var(--gold)}
+header p{margin:0;color:var(--muted);font-size:15px}
+.btn{appearance:none;border:0;border-radius:999px;padding:10px 20px;min-height:44px;font-size:18px;font-weight:800;cursor:pointer;color:#14213d;background:var(--gold);box-shadow:0 4px 0 #b9851a}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b9851a}
+.btn.ghost{background:#24507f;color:#fff;box-shadow:0 4px 0 #0b2340}
+.btn:focus-visible,.tile:focus-visible,.opt:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.tools{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:18px;padding:8px max(3vw,14px) 22px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header>
+  <h1>Lật mảnh ghép – Công trình bí ẩn</h1>
+  <p>KHTN 7 – Bài 4 – Các nguyên tố kim loại</p>
+  <div class="tools">
+    <button class="btn ghost" id="revealAll">Lật toàn bộ</button>
+    <button class="btn ghost" id="reset">Chơi lại</button>
+  </div>
+</header>
+
+<main>
+<style>
+.board{position:relative;aspect-ratio:1376/768;border-radius:22px;overflow:hidden;background:#000 url(cau.jpg) center/cover;border:8px solid #8a97a8;box-shadow:inset 0 0 0 3px #d9e1ea,0 12px 0 #0a1d33,0 18px 40px #0008}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+.tile{border:3px solid #fff;font-size:clamp(48px,9vw,120px);font-weight:800;color:#fff;cursor:pointer;text-shadow:0 4px 0 #0003;transition:transform .6s,opacity .6s;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1}
+.tile small{font-size:clamp(13px,1.4vw,18px);font-family:"Be Vietnam Pro",sans-serif;font-weight:600;opacity:.9}
+.tile:hover{filter:brightness(1.08)}
+.tile.gone{transform:rotateY(90deg);opacity:0;pointer-events:none}
+.tile.done-wrong{outline:6px solid var(--bad);outline-offset:-10px}
+.final{position:absolute;left:3%;bottom:4%;right:3%;display:none;gap:10px;flex-direction:column;align-items:flex-start}
+.final.show{display:flex}
+.final .q{background:#fff;color:#14213d;border-radius:16px;padding:10px 18px;font-weight:600;border:4px solid #9b6bff;font-size:clamp(15px,1.6vw,22px)}
+.final .a{display:none;background:#ff7a3d;color:#fff;border-radius:16px;padding:10px 18px;font-weight:600;font-size:clamp(15px,1.6vw,22px);border:3px solid #fff}
+.final.answered .a{display:block}
+.score{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:15px}
+.score b{color:#fff}
+</style>
+<section aria-label="Bảng trò chơi">
+  <div class="board" id="board">
+    <div class="grid" id="grid"></div>
+    <div class="final" id="final">
+      <div class="q">Công trình bí ẩn là gì? Được làm chủ yếu từ kim loại nào? Vì sao?</div>
+      <button class="btn" id="showAns">Xem đáp án</button>
+      <div class="a">Cầu Long Biên (Hà Nội) – khung cầu bằng thép, thành phần chính là sắt (Fe): bền, chịu lực tốt. Cầu đã hơn 120 năm tuổi.</div>
+    </div>
+  </div>
+  <div class="score" id="score"></div>
+</section>
+
+<style>
+.side{background:var(--panel);border-radius:22px;padding:16px;border:3px solid #2c5c92;box-shadow:0 10px 0 #0a1d33}
+.side h2{margin:0 0 4px;font-size:26px;line-height:1.1}
+.side p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.wheelbox{position:relative;width:100%;aspect-ratio:1;max-width:330px;margin:0 auto}
+.wheelbox canvas{width:100%;height:100%;display:block}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--gold);filter:drop-shadow(0 3px 0 #0006)}
+.num{text-align:center;font-size:clamp(46px,6vw,72px);font-weight:800;line-height:1;margin:8px 0 2px;color:var(--gold);min-height:1em}
+.numlab{text-align:center;color:var(--muted);font-size:14px;margin-bottom:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.row label{font-size:15px}
+.row input[type=number]{width:84px;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid #2c5c92;background:#0f2a4a;color:#fff;min-height:44px}
+.row input[type=checkbox]{width:22px;height:22px}
+.called{display:flex;flex-wrap:wrap;gap:5px;font-size:14px;min-height:28px}
+.called span{background:#0f2a4a;border:1px solid #2c5c92;border-radius:8px;padding:1px 7px}
+.side .btn{width:100%}
+</style>
+<aside class="side" aria-label="Vòng quay gọi học sinh">
+  <h2>Vòng quay gọi bạn</h2>
+  <p>Quay để chọn số thứ tự HS (theo sổ điểm danh) trả lời câu hỏi.</p>
+  <div class="wheelbox"><canvas id="wheel" width="660" height="660"></canvas><div class="pointer"></div></div>
+  <div class="num" id="num">?</div>
+  <div class="numlab" id="numlab">Bấm “Quay” để chọn bạn trả lời</div>
+  <button class="btn" id="spin">Quay</button>
+  <div class="row">
+    <label for="n">Sĩ số lớp:</label><input type="number" id="n" min="2" max="60" value="50">
+    <label><input type="checkbox" id="skip" checked> Không gọi lại bạn đã trả lời</label>
+  </div>
+  <div class="called" id="called"></div>
+</aside>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;background:#06142acc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.open{display:flex}
+.card{background:#fff;color:#14213d;width:min(1100px,100%);max-height:96vh;overflow:auto;border-radius:26px;padding:clamp(16px,2.4vw,30px);border:6px solid #9b6bff;box-shadow:0 14px 0 #0a1d33}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{color:#fff;border-radius:999px;padding:4px 16px;font:800 18px "Baloo 2",sans-serif}
+.timer{flex:1;min-width:180px;height:22px;background:#e6ebf2;border-radius:99px;overflow:hidden;position:relative}
+.timer i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#2fb35a,#ffc83d);width:100%}
+.secs{font:800 26px "Baloo 2",sans-serif;min-width:64px;text-align:right}
+.secs.up{color:var(--bad)}
+.qtext{font:800 clamp(22px,2.6vw,34px)/1.25 "Baloo 2",sans-serif;margin:16px 0 18px;color:#0e3d6b}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;font:600 clamp(17px,1.8vw,24px)/1.3 "Be Vietnam Pro",sans-serif;background:#f3eeff;border:3px solid #9b6bff;border-radius:16px;padding:14px 16px;min-height:64px;cursor:pointer;color:#14213d}
+.opt b{font-family:"Baloo 2",sans-serif;color:#ff7a3d;font-size:1.2em}
+.opt.ok{background:#dff6e6;border-color:var(--ok)}
+.opt.no{background:#fde4e4;border-color:var(--bad)}
+.opt .mk{margin-left:auto;font-size:1.3em}
+.exp{display:none;margin-top:14px;background:var(--ok);color:#fff;border-radius:14px;padding:10px 16px;font-weight:600;font-size:clamp(16px,1.6vw,21px)}
+.exp.show{display:block}
+.foot{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.foot .btn.ghost{color:#fff}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="qtext">
+  <div class="card">
+    <div class="top"><span class="tag" id="tag">MẢNH GHÉP 1</span><div class="timer"><i id="bar"></i></div><span class="secs" id="secs">15</span></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div class="exp" id="exp"></div>
+    <div class="foot">
+      <button class="btn ghost" id="close">Đóng (chưa lật)</button>
+      <button class="btn" id="flip">Lật mảnh ✓</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const Q = [
+  [15, 'Trong số 118 nguyên tố hóa học đã biết, có khoảng bao nhiêu nguyên tố kim loại?', ['Dưới 20 nguyên tố.', 'Khoảng 50 nguyên tố.', 'Hơn 90 nguyên tố.', 'Có đúng 118 nguyên tố.'], 2, 'Theo SGK, có hơn 90 nguyên tố là kim loại.'],
+  [20, 'Các nguyên tố kim loại phân bố chủ yếu ở khu vực nào trong bảng tuần hoàn?', ['Góc trên bên phải.', 'Góc dưới bên trái và phần giữa bảng.', 'Chỉ ở nhóm VIIIA.', 'Chỉ ở chu kì 1.'], 1, 'Kim loại tập trung ở góc dưới bên trái và phần giữa bảng.'],
+  [25, 'Nguyên tố nào sau đây thuộc nhóm IA nhưng không phải là nguyên tố kim loại?', ['H.', 'Li.', 'Na.', 'K.'], 0, 'Hydrogen thuộc nhóm IA nhưng là phi kim.'],
+  [30, 'Nguyên tố aluminium (Al) có vị trí nào trong bảng tuần hoàn?', ['Ô số 13, chu kì 2, nhóm IIIA.', 'Ô số 13, chu kì 3, nhóm IIA.', 'Ô số 12, chu kì 3, nhóm IIIA.', 'Ô số 13, chu kì 3, nhóm IIIA.'], 3, 'Al có số hiệu nguyên tử 13, thuộc chu kì 3, nhóm IIIA.'],
+  [20, 'Tính chất nào của đồng được khai thác chủ yếu khi sử dụng làm lõi dây điện?', ['Có màu đỏ đặc trưng.', 'Có ánh kim.', 'Dẫn điện tốt.', 'Có khả năng chịu lực lớn.'], 2, 'Đồng dẫn điện tốt, đồng thời dễ kéo thành sợi.'],
+  [40, 'Một bạn HS muốn lựa chọn vật liệu để chế tạo một màng kim loại mỏng dùng bọc thực phẩm. Kim loại và tính chất nào phù hợp nhất?', ['Sắt – có khả năng dẫn điện.', 'Nhôm – có tính dẻo, dễ cán mỏng.', 'Đồng – có màu đỏ đặc trưng.', 'Vàng – có màu vàng và ánh kim.'], 1, 'Nhôm có tính dẻo nên dễ cán thành màng mỏng.'],
+];
+const COL = ['#1FA7E1', '#FF7A3D', '#43B03C', '#9B6BFF', '#FF5C8A', '#F2A93B'];
+const $ = id => document.getElementById(id);
+let flipped = new Set(), cur = -1, tick = null, answered = false;
+
+// ---- âm thanh ----
+let ac = null;
+const tone = (f, d, t = 'sine', when = 0, v = .18) => {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + when;
+    o.type = t; o.frequency.value = f; g.gain.setValueAtTime(v, s); g.gain.exponentialRampToValueAtTime(.001, s + d);
+    o.connect(g).connect(ac.destination); o.start(s); o.stop(s + d);
+  } catch (e) {}
+};
+const sOk = () => { tone(660, .15); tone(880, .2, 'sine', .12); tone(1320, .35, 'sine', .26); };
+const sNo = () => { tone(220, .25, 'square', 0, .1); tone(160, .35, 'square', .2, .1); };
+const sTick = () => tone(1000, .05, 'square', 0, .05);
+const sFlip = () => { for (let i = 0; i < 5; i++) tone(400 + i * 120, .08, 'triangle', i * .05, .12); };
+
+// ---- bảng mảnh ghép ----
+const drawGrid = () => {
+  $('grid').innerHTML = Q.map((q, i) => `<button class="tile${flipped.has(i) ? ' gone' : ''}" data-i="${i}" style="background:${COL[i]}" aria-label="Mảnh ghép ${i + 1}">${i + 1}<small>${q[0]} giây</small></button>`).join('');
+  $('score').innerHTML = `Đã lật: <b>${flipped.size}/6</b> mảnh ghép`;
+  $('final').classList.toggle('show', flipped.size === 6);
+};
+$('grid').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) open(+t.dataset.i); });
+
+const open = i => {
+  cur = i; answered = false;
+  const [secs, q, opts] = Q[i];
+  $('tag').textContent = 'MẢNH GHÉP ' + (i + 1); $('tag').style.background = COL[i];
+  $('qtext').textContent = 'Câu ' + (i + 1) + '. ' + q;
+  $('opts').innerHTML = opts.map((o, j) => `<button class="opt" data-j="${j}"><b>${'ABCD'[j]}.</b><span></span><span class="mk"></span></button>`).join('');
+  [...$('opts').children].forEach((b, j) => b.children[1].textContent = opts[j]);
+  $('exp').classList.remove('show'); $('exp').textContent = '💡 ' + Q[i][4];
+  $('modal').classList.add('open');
+  startTimer(secs);
+  $('opts').querySelector('.opt').focus();
+};
+const startTimer = secs => {
+  clearInterval(tick);
+  let left = secs; const bar = $('bar'), lab = $('secs');
+  bar.style.transition = 'none'; bar.style.width = '100%'; lab.textContent = left; lab.classList.remove('up');
+  requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = `width ${secs}s linear`; bar.style.width = '0%'; }));
+  tick = setInterval(() => {
+    left--; lab.textContent = Math.max(left, 0);
+    if (left <= 5 && left > 0) sTick();
+    if (left <= 0) { clearInterval(tick); lab.textContent = 'Hết giờ!'; lab.classList.add('up'); tone(523, .4, 'triangle'); }
+  }, 1000);
+};
+$('opts').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b) return;
+  const j = +b.dataset.j, ok = j === Q[cur][3];
+  b.classList.add(ok ? 'ok' : 'no'); b.querySelector('.mk').textContent = ok ? '✔' : '✘';
+  if (ok) { sOk(); $('exp').classList.add('show'); answered = true; clearInterval(tick); } else sNo();
+});
+const closeModal = () => { $('modal').classList.remove('open'); clearInterval(tick); };
+$('close').onclick = closeModal;
+$('flip').onclick = () => { flipped.add(cur); closeModal(); sFlip(); drawGrid(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+$('revealAll').onclick = () => { Q.forEach((q, i) => flipped.add(i)); sFlip(); drawGrid(); };
+$('reset').onclick = () => { flipped.clear(); $('final').classList.remove('answered'); called = []; drawCalled(); $('num').textContent = '?'; drawGrid(); };
+$('showAns').onclick = () => { $('final').classList.add('answered'); sOk(); };
+
+// ---- vòng quay ----
+const cv = $('wheel'), cx = cv.getContext('2d');
+let rot = 0, spinning = false, called = [];
+const N = () => Math.max(2, Math.min(60, parseInt($('n').value) || 50));
+const WC = ['#1FA7E1', '#FF7A3D', '#43B03C', '#9B6BFF', '#FF5C8A', '#F2A93B'];
+const drawWheel = () => {
+  const n = N(), R = 320, c = 330, a = 2 * Math.PI / n;
+  cx.clearRect(0, 0, 660, 660);
+  cx.save(); cx.translate(c, c); cx.rotate(rot);
+  for (let i = 0; i < n; i++) {
+    cx.beginPath(); cx.moveTo(0, 0); cx.arc(0, 0, R, i * a, (i + 1) * a); cx.closePath();
+    const done = called.includes(i + 1) && $('skip').checked;
+    cx.fillStyle = done ? '#3b4f6b' : WC[i % 6]; cx.fill(); cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.stroke();
+    cx.save(); cx.rotate(i * a + a / 2); cx.textAlign = 'right'; cx.textBaseline = 'middle';
+    cx.fillStyle = '#fff'; cx.font = `800 ${n > 40 ? 22 : n > 24 ? 28 : 36}px "Baloo 2", sans-serif`;
+    cx.fillText(i + 1, R - 14, 2); cx.restore();
+  }
+  cx.restore();
+  cx.beginPath(); cx.arc(c, c, 46, 0, 2 * Math.PI); cx.fillStyle = '#ffc83d'; cx.fill(); cx.lineWidth = 6; cx.strokeStyle = '#fff'; cx.stroke();
+  cx.beginPath(); cx.arc(c, c, R, 0, 2 * Math.PI); cx.lineWidth = 8; cx.strokeStyle = '#d9e1ea'; cx.stroke();
+};
+const drawCalled = () => {
+  $('called').innerHTML = called.length ? 'Đã gọi: ' + called.map(x => `<span>${x}</span>`).join('') : '';
+  drawWheel();
+};
+$('spin').onclick = () => {
+  if (spinning) return;
+  const n = N(), pool = [];
+  for (let i = 1; i <= n; i++) if (!($('skip').checked && called.includes(i))) pool.push(i);
+  if (!pool.length) { $('numlab').textContent = 'Đã gọi hết cả lớp – bấm “Chơi lại” để quay lại từ đầu'; return; }
+  const pick = pool[Math.floor(Math.random() * pool.length)], a = 2 * Math.PI / n;
+  // mũi tên ở trên cùng (góc -90°): đưa tâm ô "pick" về đó
+  const target = -Math.PI / 2 - ((pick - 1) * a + a / 2);
+  const base = rot % (2 * Math.PI);
+  const end = rot - base + target - 2 * Math.PI * 6;
+  const start = rot, t0 = performance.now(), D = 4200;
+  spinning = true; $('num').textContent = '…'; $('numlab').textContent = 'Đang quay…';
+  let lastSeg = -1;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 4);
+    rot = start + (end - start) * e; drawWheel();
+    const seg = Math.floor(((-Math.PI / 2 - rot) % (2 * Math.PI) + 4 * Math.PI) % (2 * Math.PI) / a);
+    if (seg !== lastSeg) { lastSeg = seg; tone(1200, .03, 'square', 0, .04); }
+    if (p < 1) requestAnimationFrame(step);
+    else { spinning = false; called.push(pick); $('num').textContent = pick; $('numlab').textContent = 'Mời bạn số thứ tự ' + pick + ' trả lời!'; sOk(); drawCalled(); }
+  };
+  requestAnimationFrame(step);
+};
+$('n').addEventListener('change', drawWheel);
+$('skip').addEventListener('change', drawWheel);
+document.fonts && document.fonts.ready.then(drawWheel);
+drawGrid(); drawWheel();
+}
+</script>
+</body>
+</html>
