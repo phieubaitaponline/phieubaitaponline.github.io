@@ -186,6 +186,9 @@ textarea{min-height:84px;resize:vertical}
 [hidden]{display:none!important}
 /* faq + foot */
 .order-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;min-height:52px;padding:0 24px;font-size:17px;box-shadow:0 4px 0 #d9a21c,0 10px 24px rgba(20,10,60,.3);transition:opacity .2s,transform .2s}
+.anhGui{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px dashed #d9cff7;border-radius:14px;padding:10px;margin:0 0 12px}
+.anhGui img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #f19ab8}
+.anhGui b{display:block}.anhGui span{font-size:14px;color:#5b5480}.anhGui .btn{min-height:42px;padding:0 14px;font-size:14.5px}
 .order-fab.off{opacity:0;transform:translateY(12px);pointer-events:none}
 .tlbl{font-weight:700;margin:4px 0 10px}
 .tcard{display:flex;gap:14px;align-items:center;background:#fff;color:#2d2650;border-radius:18px;padding:14px 16px;box-shadow:0 6px 20px rgba(60,40,160,.14);border:1px solid #ece8ff}
@@ -379,8 +382,14 @@ textarea{min-height:84px;resize:vertical}
      <button class="btn b-yel" type="submit" style="width:100%">Gửi đơn đăng ký</button>
     </form>
     <div class="done hide" id="done">
-     <b>Đơn đã sẵn sàng.</b> Bấm sao chép rồi dán vào Zalo gửi cho Thành Đô. Nếu đã chọn ảnh cho thẻ, gửi kèm ảnh đó trong tin nhắn Zalo.
+     <b>Đơn đã sẵn sàng.</b> <span id="doneHd">Bấm sao chép rồi dán vào Zalo gửi cho Thành Đô.</span>
      <pre id="orderTxt"></pre>
+     <div class="anhGui hide" id="anhGui">
+      <img id="anhNho" alt="Ảnh thẻ giáo viên">
+      <div><b>Ảnh thẻ giáo viên</b><span id="anhGuiHd">Gửi kèm ảnh này trong tin nhắn Zalo.</span>
+       <div class="cta" style="margin:8px 0 0"><button type="button" class="btn b-yel hide" id="share">📤 Gửi ảnh + đơn qua Zalo</button><button type="button" class="btn b-ghost hide" id="copyAnh">🖼 Sao chép ảnh</button><a class="btn b-ghost" id="taiAnh" download="anh-the-giao-vien.jpg">⬇ Tải ảnh</a></div>
+      </div>
+     </div>
      <div class="cta" style="margin-top:0"><button type="button" class="btn b-vio" id="copy">Sao chép đơn</button><a class="btn b-ghost" href="https://zalo.me/0364916102" target="_blank" rel="noopener">Mở Zalo 0364916102</a></div>
      <p class="note" id="copyMsg"></p>
     </div>
@@ -601,14 +610,55 @@ $('#form').addEventListener('submit',e=>{
  if(!cart.length){$('#err').textContent='Đơn chưa có môn nào – bấm “Thêm vào đơn” ở khung bên cạnh.';return;}
  if(!v('ten')||!v('truong')||!v('sdt')){$('#err').textContent='Thầy cô điền họ tên, trường và số điện thoại/Zalo giúp.';return;}
  $('#err').textContent='';
- const t=['ĐĂNG KÝ PHIẾU BÀI TẬP ONLINE','Giáo viên: '+v('ten'),'Trường: '+v('truong'),'SĐT/Zalo: '+v('sdt'),...(v('lopDay')?['Lớp/khối dạy: '+v('lopDay')]:[]),...(v('mail')?['Email: '+v('mail')]:[]),'Ảnh thẻ giáo viên: '+(anhCo?'có – gửi kèm qua Zalo':'chưa có (dùng chữ viết tắt tên)'),'',
+ const t=['ĐĂNG KÝ PHIẾU BÀI TẬP ONLINE','Giáo viên: '+v('ten'),'Trường: '+v('truong'),'SĐT/Zalo: '+v('sdt'),...(v('lopDay')?['Lớp/khối dạy: '+v('lopDay')]:[]),...(v('mail')?['Email: '+v('mail')]:[]),'Ảnh thẻ giáo viên: '+(anhCo?'có – gửi kèm trong tin nhắn Zalo':'chưa có (dùng chữ viết tắt tên)'),'',
   ...cart.map((c,i)=>`${i+1}) ${c.mon} ${c.lop} – ${c.mota} – ${vnd(c.gia)}`),'',
   'Tổng cộng: '+vnd(cart.reduce((a,c)=>a+c.gia,0)),'(Không giới hạn học sinh, không giới hạn lớp học – mua một lần, dùng nhiều năm)'];
  if(v('ghichu'))t.push('Ghi chú: '+v('ghichu'));
  $('#orderTxt').textContent=t.join('\n');
  $('#done').classList.remove('hide');$('#copyMsg').textContent='';
+ setupAnhGui();
  $('#done').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
+/* gửi ảnh thẻ kèm đơn: điện thoại dùng bảng chia sẻ (Zalo nhận được tệp ảnh); máy tính sao chép ảnh để dán vào Zalo */
+const fileAnh=()=>$('#anh').files[0]||null;
+const coShare=f=>{try{return !!(f&&navigator.canShare&&navigator.canShare({files:[f]}));}catch(e){return false;}};
+const coCopyAnh=()=>!!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write);
+function setupAnhGui(){
+ const f=anhCo?fileAnh():null,box=$('#anhGui');
+ if(!f){box.classList.add('hide');$('#doneHd').textContent='Bấm sao chép rồi dán vào Zalo gửi cho Thành Đô.';return;}
+ box.classList.remove('hide');$('#anhNho').src=$('#tImg').src;$('#taiAnh').href=$('#tImg').src;
+ const ext=(f.name.split('.').pop()||'jpg').toLowerCase();$('#taiAnh').download='anh-the-giao-vien.'+ext;
+ const sh=coShare(f),cta=$('#copy').parentNode;
+ if(sh)cta.before(box);else $('#copyMsg').before(box);
+ $('#share').classList.toggle('hide',!sh);$('#copyAnh').classList.toggle('hide',sh||!coCopyAnh());
+ if(sh){$('#doneHd').textContent='Bấm “Gửi ảnh + đơn qua Zalo”, chọn Zalo rồi chọn Thành Đô (0364916102) để gửi cả ảnh lẫn đơn.';
+  $('#anhGuiHd').textContent='Nội dung đơn được sao chép sẵn: nếu Zalo chỉ gửi ảnh, thầy cô dán đơn vào ô chat là xong.';}
+ else{$('#doneHd').textContent='Bấm “Sao chép đơn”, mở Zalo dán gửi cho Thành Đô; sau đó gửi thêm ảnh thẻ bên dưới.';
+  $('#anhGuiHd').textContent=coCopyAnh()?'Gửi đơn xong, bấm “Sao chép ảnh” rồi dán (Ctrl+V) vào ô chat Zalo. Hoặc tải ảnh về rồi kéo vào Zalo.':'Tải ảnh về rồi gửi kèm trong tin nhắn Zalo.';}
+}
+async function chepChu(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){return false;}}
+$('#share').onclick=async()=>{
+ const f=fileAnh(),t=$('#orderTxt').textContent;if(!f)return;
+ const daChep=await chepChu(t);
+ const data={files:[f],text:t,title:'Đăng ký Phiếu bài tập Online'};
+ try{
+  if(navigator.canShare&&!navigator.canShare(data)){delete data.text;delete data.title;}
+  await navigator.share(data);
+  $('#copyMsg').textContent='Đã mở chia sẻ. Trong Zalo chọn Thành Đô rồi bấm Gửi.'+(daChep?' Nếu tin nhắn chỉ có ảnh, giữ ngón tay ở ô chat → Dán để gửi thêm nội dung đơn.':'');
+ }catch(e){
+  if(e&&e.name==='AbortError'){$('#copyMsg').textContent='Đã huỷ chia sẻ. Bấm lại nút để gửi ảnh và đơn.';return;}
+  $('#copyMsg').textContent='Máy chưa mở được bảng chia sẻ. Thầy cô bấm “Tải ảnh” rồi gửi ảnh trong Zalo'+(daChep?', nội dung đơn đã được sao chép sẵn.':'.');
+ }
+};
+$('#copyAnh').onclick=async()=>{
+ try{
+  const img=$('#tImg'),c=document.createElement('canvas'),k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+  c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+  $('#copyMsg').textContent='Đã sao chép ảnh. Mở Zalo, bấm vào ô chat và nhấn Ctrl+V để dán ảnh, rồi Gửi.';
+ }catch(e){$('#copyMsg').textContent='Trình duyệt không cho sao chép ảnh. Bấm “Tải ảnh” rồi kéo ảnh vào khung chat Zalo.';}
+};
 $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('#orderTxt').textContent);$('#copyMsg').textContent='Đã sao chép. Mở Zalo, dán vào ô chat và gửi.';}
  catch(e){const r=document.createRange();r.selectNodeContents($('#orderTxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#copyMsg').textContent='Trình duyệt chặn sao chép tự động – nội dung đơn đã được bôi đen, bấm giữ để sao chép.';}
@@ -637,12 +687,18 @@ $('#anh').onchange=()=>{
  const f=$('#anh').files[0];if(!f)return;
  if(!f.type.startsWith('image/')){$('#anhTen').textContent='Tệp này không phải ảnh – chọn ảnh JPG hoặc PNG.';return;}
  const r=new FileReader();
- r.onload=()=>{$('#tImg').src=r.result;$('#tImg').hidden=false;$('#tIni').hidden=true;$('#anhTen').textContent=f.name;$('#anhXoa').classList.remove('hide');anhCo=true;};
+ r.onload=()=>{$('#tImg').src=r.result;$('#tImg').hidden=false;$('#tIni').hidden=true;$('#anhTen').textContent=f.name;$('#anhXoa').classList.remove('hide');anhCo=true;if(!$('#done').classList.contains('hide'))setupAnhGui();};
  r.readAsDataURL(f);
 };
-$('#anhXoa').onclick=()=>{$('#anh').value='';$('#tImg').hidden=true;$('#tImg').removeAttribute('src');$('#tIni').hidden=false;$('#anhTen').textContent='Chưa chọn ảnh – thẻ hiện chữ viết tắt tên';$('#anhXoa').classList.add('hide');anhCo=false;};
+$('#anhXoa').onclick=()=>{$('#anhGui').classList.add('hide');$('#anh').value='';$('#tImg').hidden=true;$('#tImg').removeAttribute('src');$('#tIni').hidden=false;$('#anhTen').textContent='Chưa chọn ảnh – thẻ hiện chữ viết tắt tên';$('#anhXoa').classList.add('hide');anhCo=false;};
 drawCard();
 fillMon();drawCart();drawCard();
+/* mở từ nút "Đặt mua" trên phiếu dùng thử: ?lop=4&mon=Toán#mua → chọn sẵn lớp, môn */
+(()=>{const q=new URLSearchParams(location.search),g=q.get('lop'),m=q.get('mon');
+ if(g&&/^(?:[1-9]|1[0-2])$/.test(g)){lop.value=g;fillMon();}
+ if(m&&[...mon.options].some(o=>o.value===m)){mon.value=m;monChange();}
+ if(g||m)drawCard();
+ if(location.hash==='#mua')setTimeout(()=>{const el=$('#mua');if(el)el.scrollIntoView();},80);})();
 const fab=$('#fab');
 if('IntersectionObserver' in window){const fabObs=new IntersectionObserver(es=>{for(const en of es)fab.classList.toggle('off',en.isIntersecting)},{threshold:0.15});fabObs.observe($('#mua'));}
 }
