@@ -1,9 +1,0 @@
-<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>fbm</title><body style="font:20px sans-serif;padding:20px">
-<div id=m>...</div><script>
-(async()=>{const f=new URLSearchParams(location.search).get('f');const m=document.getElementById('m');
-if(!f||!/^[a-z0-9]+\.(jpg|mp4)$/.test(f)){m.textContent='bad';return}
-const b=await (await fetch(f)).blob();m.textContent=f+' '+b.size;
-let ack=false;addEventListener('message',e=>{if(e.data==='fbm-ack'){ack=true;m.textContent+=' OK';setTimeout(()=>close(),400)}});
-for(let i=0;i<60&&!ack;i++){ if(window.opener) window.opener.postMessage({__fbup:1,name:f,type:b.type,blob:b},'https://business.facebook.com'); await new Promise(r=>setTimeout(r,500)); }
-})();
-</script>
